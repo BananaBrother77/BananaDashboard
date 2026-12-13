@@ -34,7 +34,9 @@ pub fn get_system_info() -> SystemInformation {
     sys.refresh_memory();
 
     SystemInformation {
-        user: std::env::var("USER").unwrap_or_else(|_| "Unknown".to_string()),
+        user: std::env::var("USER")
+            .or_else(|_| std::env::var("USERNAME"))
+            .unwrap_or_else(|_| "Unknown".to_string()),
         hostname: System::host_name().unwrap_or_else(|_| "Unknown".to_string()),
         distro: System::name().unwrap_or_else(|_| "Unknown".to_string()),
         release: System::kernel_version().unwrap_or_else(|_| "Unknown".to_string()),
