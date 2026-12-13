@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7c58cc" />
+    <link rel="icon" type="image/svg+xml" href="assets/banana-icon.svg" />
+    <link rel="icon" type="image/x-icon" href="assets/icon.ico" />
+    <title>BananaDashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/overview.css" />
+    <link rel="stylesheet" href="assets/css/resources.css" />
+    <link rel="stylesheet" href="assets/css/battery.css" />
+    <link rel="stylesheet" href="assets/css/network.css" />
+    <link rel="stylesheet" href="assets/css/privacy.css" />
+    <link rel="stylesheet" href="assets/css/settings.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="sidebar-scroll">
+        <div class="sidebar-brand">
+          <span class="sidebar-brand-name">BananaDashboard</span>
+        </div>
+
+        <div class="sidebar-divider" data-section="main"></div>
+
+        <span class="nav-section-label" data-section="main">Main</span>
+
+        <button class="nav-item active" data-tab="overview" data-section="main">
+          <div class="nav-icon"></div>
+          <span class="nav-label" data-i18n="tab_overview"
+            >System Overview</span
+          >
+        </button>
+
+        <button class="nav-item" data-tab="resources" data-section="main">
+          <i data-lucide="activity" width="20" height="20"></i>
+          <span class="nav-label" data-i18n="tab_resources">Resources</span>
+        </button>
+
+        <button class="nav-item" data-tab="network" data-section="main">
+          <i data-lucide="wifi" width="20" height="20"></i>
+          <span class="nav-label" data-i18n="tab_network">Network</span>
+        </button>
+
+        <button class="nav-item" data-tab="battery" data-section="main">
+          <i data-lucide="battery" width="20" height="20"></i>
+          <span class="nav-label" data-i18n="tab_battery">Battery</span>
+        </button>
+
+        <div class="sidebar-divider" data-section="tools"></div>
+
+        <span class="nav-section-label" data-section="tools">Tools</span>
+
+        <button class="nav-item" data-tab="processes" data-section="tools">
+          <i data-lucide="list-checks" width="20" height="20"></i>
+          <span class="nav-label" data-i18n="tab_processes"
+            >Process Manager</span
+          >
+        </button>
+
+        <button class="nav-item" data-tab="startup" data-section="tools">
+          <i data-lucide="rocket" width="20" height="20"></i>
+          <span class="nav-label" data-i18n="tab_startup">Startup Apps</span>
+        </button>
+
+        <button class="nav-item" data-tab="files" data-section="tools">
+          <i data-lucide="folder" width="20" height="20"></i>
+          <span class="nav-label" data-i18n="tab_files">File Manager</span>
+        </button>
+
+        <div class="sidebar-spacer"></div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div
+        class="nav-item update-banner"
+        id="updateBanner"
+        role="button"
+        tabindex="0"
+        hidden
+      >
+        <i data-lucide="download" width="20" height="20"></i>
+        <span class="update-banner-label" data-i18n="update_available"
+          >Update available</span
+        >
+        <button class="update-banner-close" id="updateBannerClose">
+          <i data-lucide="x" width="16" height="16"></i>
+          <span class="sr-only" data-i18n="update_dismiss">Dismiss</span>
+        </button>
+      </div>
+
+      <button class="nav-item" data-tab="settings">
+        <i data-lucide="settings" width="20" height="20"></i>
+        <span class="nav-label" data-i18n="tab_settings">Settings</span>
+      </button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">System Overview</h1>
+      </div>
+
+      <!-- TAB: OVERVIEW (active by default) -->
+      <div class="tab-content active" id="tabOverview" data-tab="overview">
+        <section
+          class="panel welcome-section"
+          data-hideable
+          data-hide-id="overviewWelcome"
+          data-hide-name="panel_welcome"
+        >
+          <h2 class="welcome-heading" id="welcomeHeading">
+            <span data-i18n="overview_welcome">Welcome,</span>
+            <span id="userName"></span>!
+          </h2>
+        </section>
+
+        <section
+          class="panel info-panel"
+          data-hideable
+          data-hide-id="overviewInfoPanel"
+          data-hide-name="panel_system_info"
+        >
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="overviewInfoOs"
+            data-hide-name="label_os"
+          >
+            <i data-lucide="monitor" width="20" height="20"></i>
+            <span class="info-label" data-i18n="label_os">OS</span>
+            <span class="info-value" id="osVersionCard">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="overviewInfoHost"
+            data-hide-name="label_host"
+          >
+            <i data-lucide="terminal" width="20" height="20"></i>
+            <span class="info-label" data-i18n="label_host">Host</span>
+            <span class="info-value" id="hostnameCard">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="overviewInfoKernel"
+            data-hide-name="label_kernel"
+          >
+            <i data-lucide="cpu" width="20" height="20"></i>
+            <span class="info-label" data-i18n="label_kernel">Kernel</span>
+            <span class="info-value" id="kernelVersionCard">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="overviewInfoCpu"
+            data-hide-name="label_cpu"
+          >
+            <i data-lucide="cpu" width="20" height="20"></i>
+            <span class="info-label" data-i18n="label_cpu">CPU</span>
+            <span class="info-value" id="cpuCard">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="overviewInfoCores"
+            data-hide-name="label_cores"
+          >
+            <i data-lucide="layers" width="20" height="20"></i>
+            <span class="info-label" data-i18n="label_cores">Cores</span>
+            <span class="info-value" id="cpuCoresCard">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="overviewInfoGpu"
+            data-hide-name="label_gpu"
+          >
+            <i data-lucide="monitor" width="20" height="20"></i>
+            <span class="info-label" data-i18n="label_gpu">GPU</span>
+            <span class="info-value" id="gpuCard">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="overviewInfoRam"
+            data-hide-name="label_ram"
+          >
+            <i data-lucide="memory-stick" width="20" height="20"></i>
+            <span class="info-label" data-i18n="label_ram">RAM</span>
+            <span class="info-value" id="ramCard">N/A</span>
+          </div>
+        </section>
+
+        <section
+          class="panel detail-panel"
+          data-hideable
+          data-hide-id="overviewDetailPanel"
+          data-hide-name="more_info"
+        >
+          <button class="detail-toggle" id="detailToggle">
+            <i data-lucide="chevron-down" width="18" height="18"></i>
+            <span data-i18n="more_info">More Info</span>
+          </button>
+          <div class="detail-grid" id="detailGrid" style="display: none">
+            <div class="detail-row">
+              <span class="detail-label" data-i18n="label_uptime">Uptime</span>
+              <span class="detail-value" id="detailUptime">N/A</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label" data-i18n="label_shell">Shell</span>
+              <span class="detail-value" id="detailShell">N/A</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label" data-i18n="label_de">DE</span>
+              <span class="detail-value" id="detailDe">N/A</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label" data-i18n="label_terminal"
+                >Terminal</span
+              >
+              <span class="detail-value" id="detailTerminal">N/A</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB: RESOURCES -->
+      <div class="tab-content" id="tabResources" data-tab="resources">
+        <div class="resource-stats">
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="resourcesStatCpu"
+            data-hide-name="label_cpu"
+          >
+            <i data-lucide="cpu" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="label_cpu">CPU</span>
+            <span class="resource-value" id="cpuValue">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="resourcesStatGpu"
+            data-hide-name="label_gpu"
+          >
+            <i data-lucide="monitor" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="label_gpu">GPU</span>
+            <span class="resource-value" id="gpuValue">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="resourcesStatTemp"
+            data-hide-name="label_temp"
+          >
+            <i data-lucide="thermometer" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="label_temp">Temp</span>
+            <span class="resource-value" id="tempValue">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="resourcesStatRam"
+            data-hide-name="label_ram"
+          >
+            <i data-lucide="memory-stick" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="label_ram">RAM</span>
+            <span class="resource-value" id="ramValue">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="resourcesStatDisk"
+            data-hide-name="label_disk"
+          >
+            <i data-lucide="hard-drive" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="label_disk">Disk</span>
+            <span class="resource-value" id="diskValue">N/A</span>
+          </div>
+        </div>
+        <div class="chart-grid">
+          <section
+            class="panel chart-panel"
+            data-hideable
+            data-hide-id="resourcesChartCpu"
+            data-hide-name="chart_cpu"
+          >
+            <div class="chart-header">
+              <i data-lucide="cpu" width="18" height="18"></i>
+              <span data-i18n="chart_cpu">CPU Usage</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="cpuChart"></canvas>
+            </div>
+          </section>
+          <section
+            class="panel chart-panel"
+            data-hideable
+            data-hide-id="resourcesChartGpu"
+            data-hide-name="chart_gpu"
+          >
+            <div class="chart-header">
+              <i data-lucide="monitor" width="18" height="18"></i>
+              <span data-i18n="chart_gpu">GPU Usage</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="gpuChart"></canvas>
+              <span
+                class="chart-empty"
+                id="gpuChartEmpty"
+                data-i18n="resources_unavailable"
+                hidden
+              ></span>
+            </div>
+          </section>
+          <section
+            class="panel chart-panel"
+            data-hideable
+            data-hide-id="resourcesChartRam"
+            data-hide-name="chart_ram"
+          >
+            <div class="chart-header">
+              <i data-lucide="memory-stick" width="18" height="18"></i>
+              <span data-i18n="chart_ram">RAM Usage</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="ramChart"></canvas>
+            </div>
+          </section>
+          <section
+            class="panel chart-panel"
+            data-hideable
+            data-hide-id="resourcesChartStorage"
+            data-hide-name="chart_storage"
+          >
+            <div class="chart-header">
+              <i data-lucide="hard-drive" width="18" height="18"></i>
+              <span data-i18n="chart_storage">Storage</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="diskChart"></canvas>
+            </div>
+          </section>
+        </div>
+
+        <section
+          class="panel disk-panel"
+          id="diskList"
+          data-hideable
+          data-hide-id="resourcesDiskPanel"
+          data-hide-name="panel_disks"
+        ></section>
+      </div>
+
+      <!-- TAB: FILE MANAGER (placeholder) -->
+      <div class="tab-content" id="tabFiles" data-tab="files">
+        <section
+          class="panel placeholder-section"
+          data-hideable
+          data-hide-id="filesPlaceholder"
+          data-hide-name="tab_files"
+        >
+          <i data-lucide="folder" width="48" height="48"></i>
+          <h2 class="placeholder-title">File Manager</h2>
+          <p class="placeholder-desc">
+            Browse, upload, and manage your files. SFTP support coming in a
+            future update.
+          </p>
+        </section>
+      </div>
+
+      <!-- TAB: NETWORK -->
+      <div class="tab-content" id="tabNetwork" data-tab="network">
+        <div class="resource-stats network-stats">
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="networkStatDownload"
+            data-hide-name="net_down"
+          >
+            <i data-lucide="download" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="net_down">Download</span>
+            <span class="resource-value" id="downDisplay">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="networkStatUpload"
+            data-hide-name="net_up"
+          >
+            <i data-lucide="upload" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="net_up">Upload</span>
+            <span class="resource-value" id="upDisplay">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="networkStatIpv4"
+            data-hide-name="net_ipv4"
+          >
+            <i data-lucide="globe" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="net_ipv4"
+              >IPv4 Address</span
+            >
+            <span class="resource-value sensitive" id="ip4Display">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="networkStatMac"
+            data-hide-name="net_mac"
+          >
+            <i data-lucide="fingerprint" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="net_mac">MAC Address</span>
+            <span class="resource-value sensitive" id="macDisplay">N/A</span>
+          </div>
+        </div>
+
+        <section
+          class="panel info-panel network-info"
+          data-hideable
+          data-hide-id="networkInfoPanel"
+          data-hide-name="panel_network_info"
+        >
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="networkInfoGateway"
+            data-hide-name="net_gateway"
+          >
+            <i data-lucide="router" width="20" height="20"></i>
+            <span class="info-label" data-i18n="net_gateway"
+              >Default Gateway</span
+            >
+            <span class="info-value sensitive" id="gatewayDisplay">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="networkInfoLatency"
+            data-hide-name="net_latency"
+          >
+            <i data-lucide="activity" width="20" height="20"></i>
+            <span class="info-label" data-i18n="net_latency">Latency</span>
+            <span class="info-value" id="latencyDisplay">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="networkInfoIpv6"
+            data-hide-name="net_ipv6"
+          >
+            <i data-lucide="network" width="20" height="20"></i>
+            <span class="info-label" data-i18n="net_ipv6">IPv6 Address</span>
+            <span class="info-value sensitive" id="ip6Display">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="networkInfoNetmask"
+            data-hide-name="net_netmask"
+          >
+            <i data-lucide="layers" width="20" height="20"></i>
+            <span class="info-label" data-i18n="net_netmask">Netmask</span>
+            <span class="info-value sensitive" id="netmaskDisplay">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="networkInfoType"
+            data-hide-name="net_type"
+          >
+            <i data-lucide="server" width="20" height="20"></i>
+            <span class="info-label" data-i18n="net_type">Interface Type</span>
+            <span class="info-value" id="typeDisplay">N/A</span>
+          </div>
+          <div class="info-divider"></div>
+          <div
+            class="info-row"
+            data-hideable
+            data-hide-id="networkInfoDhcp"
+            data-hide-name="net_dhcp"
+          >
+            <i data-lucide="toggle-right" width="20" height="20"></i>
+            <span class="info-label" data-i18n="net_dhcp">DHCP Enabled</span>
+            <span class="info-value" id="dhcpDisplay">N/A</span>
+          </div>
+        </section>
+
+        <section
+          class="panel info-panel network-interfaces"
+          data-hideable
+          data-hide-id="networkInterfacesPanel"
+          data-hide-name="net_interfaces"
+        >
+          <h2 class="network-interfaces-title">
+            <i data-lucide="network" width="20" height="20"></i>
+            <span data-i18n="net_interfaces">Network Interfaces</span>
+          </h2>
+          <div id="interfacesList"></div>
+        </section>
+      </div>
+
+      <!-- TAB: BATTERY -->
+      <div class="tab-content" id="tabBattery" data-tab="battery">
+        <div class="resource-stats">
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="batteryStatStatus"
+            data-hide-name="battery_status"
+          >
+            <i data-lucide="battery-charging" width="20" height="20"></i>
+            <span class="resource-label" data-i18n="battery_status"
+              >Status</span
+            >
+            <span class="resource-value" id="batteryStatus">N/A</span>
+          </div>
+          <div
+            class="resource-stat"
+            data-hideable
+            data-hide-id="batteryStatTime"
+            data-hide-name="battery_time"
+          >
+            <i data-lucide="clock" width="20" height="20"></i>
+            <span
+              class="resource-label"
+              id="batteryTimeLabel"
+              data-i18n="battery_time"
+              >Time Remaining</span
+            >
+            <span class="resource-value" id="batteryTime">N/A</span>
+          </div>
+        </div>
+
+        <section
+          class="panel battery-panel"
+          data-hideable
+          data-hide-id="batteryPanel"
+          data-hide-name="tab_battery"
+        >
+          <i
+            data-lucide="battery-full"
+            width="52"
+            height="52"
+            id="batteryIcon"
+          ></i>
+          <span class="battery-percent" id="batteryLevel">N/A</span>
+          <div class="battery-bar" id="batteryBar">
+            <div class="battery-fill" id="batteryFill"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB: PROCESS MANAGER (placeholder) -->
+      <div class="tab-content" id="tabProcesses" data-tab="processes">
+        <section
+          class="panel placeholder-section"
+          data-hideable
+          data-hide-id="processesPlaceholder"
+          data-hide-name="tab_processes"
+        >
+          <i data-lucide="list-checks" width="48" height="48"></i>
+          <h2 class="placeholder-title">Process Manager</h2>
+          <p class="placeholder-desc">
+            View and manage running processes, CPU and memory usage per process.
+          </p>
+        </section>
+      </div>
+
+      <!-- TAB: STARTUP APPS (placeholder) -->
+      <div class="tab-content" id="tabStartup" data-tab="startup">
+        <section
+          class="panel placeholder-section"
+          data-hideable
+          data-hide-id="startupPlaceholder"
+          data-hide-name="tab_startup"
+        >
+          <i data-lucide="rocket" width="48" height="48"></i>
+          <h2 class="placeholder-title">Startup Apps</h2>
+          <p class="placeholder-desc">
+            Manage applications and services that start when your system boots.
+          </p>
+        </section>
+      </div>
+
+      <!-- TAB: SETTINGS -->
+      <div class="tab-content" id="tabSettings" data-tab="settings">
+        <div class="settings-layout">
+          <aside class="settings-nav">
+            <div class="settings-search-wrapper">
+              <i data-lucide="search" width="16" height="16"></i>
+              <input
+                type="text"
+                id="settingsSearch"
+                placeholder="Search settings…"
+              />
+            </div>
+            <div class="settings-nav-list">
+              <button class="settings-nav-item active" data-category="all">
+                <i data-lucide="layout-list" width="18" height="18"></i>
+                <span data-i18n="settings_nav_all">All</span>
+              </button>
+              <button class="settings-nav-item" data-category="appearance">
+                <i data-lucide="palette" width="18" height="18"></i>
+                <span data-i18n="settings_nav_appearance">Appearance</span>
+              </button>
+              <button class="settings-nav-item" data-category="system">
+                <i data-lucide="monitor" width="18" height="18"></i>
+                <span data-i18n="settings_nav_system">System</span>
+              </button>
+              <button class="settings-nav-item" data-category="updates">
+                <i data-lucide="refresh-cw" width="18" height="18"></i>
+                <span data-i18n="settings_nav_updates">Updates</span>
+              </button>
+            </div>
+          </aside>
+
+          <div class="settings-content">
+            <section
+              class="panel settings-section settings-panel active"
+              data-category="appearance"
+              data-hide-id="settingsTheme"
+              data-hide-name="settings_theme"
+            >
+              <h2 class="section-header">
+                <i data-lucide="palette" width="22" height="22"></i>
+                <span data-i18n="settings_theme">Theme</span>
+              </h2>
+              <p class="settings-desc" data-i18n="settings_desc">
+                Choose your accent colour scheme.
+              </p>
+              <div class="swatch-grid">
+                <div class="theme-card active" data-theme="purple">
+                  <div class="theme-swatch" style="background: #7c58cc"></div>
+                  <span class="theme-name" data-i18n="theme_purple"
+                    >Purple</span
+                  >
+                </div>
+                <div class="theme-card" data-theme="green">
+                  <div class="theme-swatch" style="background: #1ad76f"></div>
+                  <span class="theme-name" data-i18n="theme_green">Green</span>
+                </div>
+                <div class="theme-card" data-theme="red">
+                  <div class="theme-swatch" style="background: #c74343"></div>
+                  <span class="theme-name" data-i18n="theme_red">Red</span>
+                </div>
+                <div class="theme-card" data-theme="yellow">
+                  <div class="theme-swatch" style="background: #c7a043"></div>
+                  <span class="theme-name" data-i18n="theme_yellow"
+                    >Yellow</span
+                  >
+                </div>
+                <div class="theme-card" data-theme="blue">
+                  <div class="theme-swatch" style="background: #4372c7"></div>
+                  <span class="theme-name" data-i18n="theme_blue">Blue</span>
+                </div>
+                <div class="theme-card" data-theme="pink">
+                  <div class="theme-swatch" style="background: #e880a8"></div>
+                  <span class="theme-name" data-i18n="theme_pink">Pink</span>
+                </div>
+                <div class="theme-card" data-theme="custom">
+                  <div class="theme-swatch theme-swatch-custom"></div>
+                  <span class="theme-name" data-i18n="theme_custom"
+                    >Custom</span
+                  >
+                </div>
+              </div>
+            </section>
+
+            <section
+              id="customThemeSection"
+              class="panel settings-section settings-panel active"
+              data-category="appearance"
+              data-hide-id="settingsCustomTheme"
+              data-hide-name="settings_custom_title"
+            >
+              <h2 class="section-header">
+                <i data-lucide="wand-2" width="22" height="22"></i>
+                <span data-i18n="settings_custom_title">Custom Theme</span>
+              </h2>
+              <p class="settings-desc" data-i18n="settings_custom_desc">
+                Create your own accent colour.
+              </p>
+              <div class="custom-picker-row">
+                <input
+                  type="color"
+                  id="customPrimaryPicker"
+                  value="#7c58cc"
+                  aria-label="Primary colour"
+                />
+              </div>
+              <details class="custom-advanced">
+                <summary>
+                  <i data-lucide="chevron-right" width="16" height="16"></i>
+                  <span data-i18n="settings_custom_advanced"> Advanced </span>
+                </summary>
+                <div class="custom-var-groups" id="customVarGroups">
+                  <div
+                    class="custom-var-group"
+                    id="customSurfaceGroup"
+                    data-group="Surface"
+                  >
+                    <h3
+                      class="custom-var-group-title"
+                      data-i18n="settings_custom_group_surface"
+                    >
+                      Surface
+                    </h3>
+                    <div class="custom-var-group-rows"></div>
+                  </div>
+                  <div
+                    class="custom-var-group"
+                    id="customTextGroup"
+                    data-group="Text"
+                  >
+                    <h3
+                      class="custom-var-group-title"
+                      data-i18n="settings_custom_group_text"
+                    >
+                      Text
+                    </h3>
+                    <div class="custom-var-group-rows"></div>
+                  </div>
+                  <div
+                    class="custom-var-group"
+                    id="customAccentGroup"
+                    data-group="Accent"
+                  >
+                    <h3
+                      class="custom-var-group-title"
+                      data-i18n="settings_custom_group_accent"
+                    >
+                      Accent
+                    </h3>
+                    <div class="custom-var-group-rows"></div>
+                  </div>
+                  <div
+                    class="custom-var-group"
+                    id="customSemanticGroup"
+                    data-group="Semantic"
+                  >
+                    <h3
+                      class="custom-var-group-title"
+                      data-i18n="settings_custom_group_semantic"
+                    >
+                      Semantic
+                    </h3>
+                    <div class="custom-var-group-rows"></div>
+                  </div>
+                  <div
+                    class="custom-var-group"
+                    id="customEffectsGroup"
+                    data-group="Effects"
+                  >
+                    <h3
+                      class="custom-var-group-title"
+                      data-i18n="settings_custom_group_effects"
+                    >
+                      Effects
+                    </h3>
+                    <div class="custom-var-group-rows"></div>
+                  </div>
+                </div>
+
+                <template id="customVarRowTemplate">
+                  <div class="custom-var-tile">
+                    <input
+                      type="color"
+                      class="custom-var-input"
+                      aria-label="Colour value"
+                    />
+                    <button class="custom-var-reset" title="Reset this colour">
+                      ↺
+                    </button>
+                    <span class="custom-var-label"></span>
+                  </div>
+                </template>
+
+                <div class="custom-actions">
+                  <button class="custom-reset-btn" id="customThemeResetBtn">
+                    <i data-lucide="rotate-ccw" width="16" height="16"></i>
+                    <span data-i18n="settings_custom_reset"
+                      >Reset custom theme</span
+                    >
+                  </button>
+                </div>
+              </details>
+            </section>
+
+            <div class="settings-pair">
+              <section
+                class="panel settings-section settings-panel active"
+                data-category="appearance"
+                data-hide-id="settingsMode"
+                data-hide-name="settings_mode"
+              >
+                <h2 class="section-header">
+                  <i data-lucide="sun-moon" width="22" height="22"></i>
+                  <span data-i18n="settings_mode">Mode</span>
+                </h2>
+                <p class="settings-desc" data-i18n="settings_mode_desc">
+                  Choose between light, dark or OLED black.
+                </p>
+                <div class="swatch-grid">
+                  <div class="mode-card active" data-mode="dark">
+                    <div class="mode-swatch mode-swatch-dark"></div>
+                    <span class="mode-name" data-i18n="settings_mode_dark"
+                      >Dark</span
+                    >
+                  </div>
+                  <div class="mode-card" data-mode="light">
+                    <div class="mode-swatch mode-swatch-light"></div>
+                    <span class="mode-name" data-i18n="settings_mode_light"
+                      >Light</span
+                    >
+                  </div>
+                  <div class="mode-card" data-mode="oled">
+                    <div class="mode-swatch mode-swatch-oled"></div>
+                    <span class="mode-name" data-i18n="settings_mode_oled"
+                      >OLED</span
+                    >
+                  </div>
+                </div>
+              </section>
+
+              <section
+                class="panel settings-section settings-panel active"
+                data-category="appearance"
+                data-hide-id="settingsRadius"
+                data-hide-name="settings_radius"
+              >
+                <h2 class="section-header">
+                  <i data-lucide="square" width="22" height="22"></i>
+                  <span data-i18n="settings_radius">Border Radius</span>
+                </h2>
+                <p class="settings-desc" data-i18n="settings_radius_desc">
+                  Adjust the roundness of panels, buttons and cards.
+                </p>
+                <div class="radius-row">
+                  <input
+                    type="range"
+                    id="radiusSlider"
+                    min="0"
+                    max="32"
+                    value="0"
+                    aria-label="Border radius"
+                  />
+                  <span class="radius-value" id="radiusValue">Default</span>
+                </div>
+              </section>
+            </div>
+
+            <section
+              class="panel settings-section settings-panel active"
+              data-category="appearance"
+              data-hide-id="settingsLanguage"
+              data-hide-name="settings_language"
+            >
+              <h2 class="section-header">
+                <i data-lucide="languages" width="22" height="22"></i>
+                <span data-i18n="settings_language">Language</span>
+              </h2>
+              <p class="settings-desc" data-i18n="settings_language_desc">
+                Some text will update after you restart the app.
+              </p>
+              <button class="action-btn" id="langSwitchBtn">
+                <i data-lucide="globe" width="18" height="18"></i>
+                <span class="action-btn-label" data-i18n="lang_name"
+                  >English</span
+                >
+              </button>
+            </section>
+
+            <section
+              class="panel settings-section settings-panel active"
+              data-category="appearance"
+              data-hide-id="settingsHidden"
+              data-hide-name="panel_hidden_section"
+            >
+              <h2 class="section-header">
+                <i data-lucide="eye-off" width="22" height="22"></i>
+                <span data-i18n="settings_hidden_tabs">Hidden Tabs</span>
+              </h2>
+              <p class="settings-desc" data-i18n="settings_hidden_tabs_desc">
+                Right-click a sidebar tab and select Hide Tab. Unhide them here.
+              </p>
+              <div class="hidden-tabs-list" id="hiddenTabsList"></div>
+
+              <h2 class="section-header section-header-spaced">
+                <i data-lucide="eye-off" width="22" height="22"></i>
+                <span data-i18n="settings_hidden_panels">Hidden Panels</span>
+              </h2>
+              <p class="settings-desc" data-i18n="settings_hidden_panels_desc">
+                Right-click any panel and select Hide this. Unhide them here.
+              </p>
+              <div class="hidden-tabs-list" id="hiddenPanelsList"></div>
+
+              <h2 class="section-header section-header-spaced">
+                <i data-lucide="rotate-ccw" width="22" height="22"></i>
+                <span data-i18n="settings_reset">Reset Changes</span>
+              </h2>
+              <div class="reset-btns">
+                <button
+                  class="reset-btn"
+                  id="resetNamesBtn"
+                  data-reset="renamed-tabs"
+                >
+                  <i data-lucide="pencil" width="16" height="16"></i>
+                  <span data-i18n="settings_reset_names">Reset Tab Names</span>
+                </button>
+                <button
+                  class="reset-btn"
+                  id="resetHiddenTabsBtn"
+                  data-reset="hidden-tabs"
+                >
+                  <i data-lucide="layout-list" width="16" height="16"></i>
+                  <span data-i18n="settings_reset_hidden_tabs"
+                    >Reset Hidden Tabs</span
+                  >
+                </button>
+                <button
+                  class="reset-btn"
+                  id="resetHiddenPanelsBtn"
+                  data-reset="hidden-panels"
+                >
+                  <i data-lucide="layers" width="16" height="16"></i>
+                  <span data-i18n="settings_reset_hidden_panels"
+                    >Reset Hidden Panels</span
+                  >
+                </button>
+                <button
+                  class="reset-btn reset-btn-danger"
+                  id="resetAllBtn"
+                  data-reset="all"
+                >
+                  <i data-lucide="rotate-ccw" width="16" height="16"></i>
+                  <span data-i18n="settings_reset_all">Reset All</span>
+                </button>
+              </div>
+            </section>
+
+            <section
+              class="panel settings-section settings-panel active"
+              data-category="system"
+              data-hide-id="settingsRefresh"
+              data-hide-name="settings_refresh"
+            >
+              <h2 class="section-header">
+                <i data-lucide="gauge" width="22" height="22"></i>
+                <span data-i18n="settings_refresh">Refresh Rate</span>
+              </h2>
+              <p class="settings-desc" data-i18n="settings_refresh_desc">
+                How often live data is updated.
+              </p>
+              <div class="refresh-row">
+                <span class="refresh-label" data-i18n="settings_refresh_default"
+                  >Default</span
+                >
+                <div
+                  class="refresh-select"
+                  id="refreshSelectDefault"
+                  data-refresh-module="default"
+                  tabindex="0"
+                >
+                  <button class="refresh-select-button" type="button">
+                    <span class="refresh-select-value">2s</span>
+                    <i data-lucide="chevron-down" width="16" height="16"></i>
+                  </button>
+                  <div class="refresh-select-options hidden">
+                    <div class="refresh-select-option" data-value="500">
+                      0.5s
+                    </div>
+                    <div class="refresh-select-option" data-value="1000">
+                      1s
+                    </div>
+                    <div
+                      class="refresh-select-option selected"
+                      data-value="2000"
+                    >
+                      2s
+                    </div>
+                    <div class="refresh-select-option" data-value="5000">
+                      5s
+                    </div>
+                    <div class="refresh-select-option" data-value="10000">
+                      10s
+                    </div>
+                    <div
+                      class="refresh-select-option"
+                      data-value="0"
+                      data-i18n="settings_refresh_off"
+                    >
+                      Off
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="refresh-row">
+                <span
+                  class="refresh-label"
+                  data-i18n="settings_refresh_resources"
+                  >Resources</span
+                >
+                <div
+                  class="refresh-select"
+                  id="refreshSelectResources"
+                  data-refresh-module="resources"
+                  tabindex="0"
+                >
+                  <button class="refresh-select-button" type="button">
+                    <span class="refresh-select-value">Follow default</span>
+                    <i data-lucide="chevron-down" width="16" height="16"></i>
+                  </button>
+                  <div class="refresh-select-options hidden">
+                    <div
+                      class="refresh-select-option selected"
+                      data-value=""
+                      data-i18n="settings_refresh_follow"
+                    >
+                      Follow default
+                    </div>
+                    <div class="refresh-select-option" data-value="500">
+                      0.5s
+                    </div>
+                    <div class="refresh-select-option" data-value="1000">
+                      1s
+                    </div>
+                    <div class="refresh-select-option" data-value="2000">
+                      2s
+                    </div>
+                    <div class="refresh-select-option" data-value="5000">
+                      5s
+                    </div>
+                    <div class="refresh-select-option" data-value="10000">
+                      10s
+                    </div>
+                    <div
+                      class="refresh-select-option"
+                      data-value="0"
+                      data-i18n="settings_refresh_off"
+                    >
+                      Off
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="refresh-row">
+                <span class="refresh-label" data-i18n="settings_refresh_network"
+                  >Network</span
+                >
+                <div
+                  class="refresh-select"
+                  id="refreshSelectNetwork"
+                  data-refresh-module="network"
+                  tabindex="0"
+                >
+                  <button class="refresh-select-button" type="button">
+                    <span class="refresh-select-value">Follow default</span>
+                    <i data-lucide="chevron-down" width="16" height="16"></i>
+                  </button>
+                  <div class="refresh-select-options hidden">
+                    <div
+                      class="refresh-select-option selected"
+                      data-value=""
+                      data-i18n="settings_refresh_follow"
+                    >
+                      Follow default
+                    </div>
+                    <div class="refresh-select-option" data-value="500">
+                      0.5s
+                    </div>
+                    <div class="refresh-select-option" data-value="1000">
+                      1s
+                    </div>
+                    <div class="refresh-select-option" data-value="2000">
+                      2s
+                    </div>
+                    <div class="refresh-select-option" data-value="5000">
+                      5s
+                    </div>
+                    <div class="refresh-select-option" data-value="10000">
+                      10s
+                    </div>
+                    <div
+                      class="refresh-select-option"
+                      data-value="0"
+                      data-i18n="settings_refresh_off"
+                    >
+                      Off
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="refresh-row">
+                <span class="refresh-label" data-i18n="settings_refresh_battery"
+                  >Battery</span
+                >
+                <div
+                  class="refresh-select"
+                  id="refreshSelectBattery"
+                  data-refresh-module="battery"
+                  tabindex="0"
+                >
+                  <button class="refresh-select-button" type="button">
+                    <span class="refresh-select-value">Follow default</span>
+                    <i data-lucide="chevron-down" width="16" height="16"></i>
+                  </button>
+                  <div class="refresh-select-options hidden">
+                    <div
+                      class="refresh-select-option selected"
+                      data-value=""
+                      data-i18n="settings_refresh_follow"
+                    >
+                      Follow default
+                    </div>
+                    <div class="refresh-select-option" data-value="500">
+                      0.5s
+                    </div>
+                    <div class="refresh-select-option" data-value="1000">
+                      1s
+                    </div>
+                    <div class="refresh-select-option" data-value="2000">
+                      2s
+                    </div>
+                    <div class="refresh-select-option" data-value="5000">
+                      5s
+                    </div>
+                    <div class="refresh-select-option" data-value="10000">
+                      10s
+                    </div>
+                    <div
+                      class="refresh-select-option"
+                      data-value="0"
+                      data-i18n="settings_refresh_off"
+                    >
+                      Off
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="panel settings-section settings-panel active"
+              data-category="system"
+              data-hide-id="settingsPrivacy"
+              data-hide-name="settings_privacy"
+            >
+              <div class="setting-row">
+                <div class="setting-row-info">
+                  <i data-lucide="shield" width="18" height="18"></i>
+                  <div>
+                    <span class="setting-row-title" data-i18n="settings_privacy"
+                      >Privacy Mode</span
+                    >
+                    <span
+                      class="setting-row-desc"
+                      data-i18n="settings_privacy_desc"
+                      >Hide private values (IP addresses, MAC) until you click
+                      them.</span
+                    >
+                  </div>
+                </div>
+                <button
+                  class="switch"
+                  id="privacyToggle"
+                  role="switch"
+                  aria-checked="true"
+                ></button>
+              </div>
+            </section>
+
+            <section
+              class="panel settings-section settings-panel active"
+              data-category="system"
+              data-hide-id="settingsMaximize"
+              data-hide-name="settings_maximize"
+            >
+              <div class="setting-row">
+                <div class="setting-row-info">
+                  <i data-lucide="maximize" width="18" height="18"></i>
+                  <div>
+                    <span
+                      class="setting-row-title"
+                      data-i18n="settings_maximize"
+                      >Start Maximized</span
+                    >
+                    <span
+                      class="setting-row-desc"
+                      data-i18n="settings_maximize_desc"
+                      >Launch the app maximized. Applies on next launch.</span
+                    >
+                  </div>
+                </div>
+                <button
+                  class="switch"
+                  id="maximizeToggle"
+                  role="switch"
+                  aria-checked="true"
+                ></button>
+              </div>
+            </section>
+
+            <section
+              class="panel settings-section settings-panel active"
+              data-category="updates"
+              data-hide-id="settingsUpdates"
+              data-hide-name="settings_updates"
+            >
+              <h2 class="section-header">
+                <i data-lucide="refresh-cw" width="22" height="22"></i>
+                <span data-i18n="settings_updates">Updates</span>
+              </h2>
+
+              <div class="version-status-container">
+                <div class="version-info">
+                  <span class="version-label" data-i18n="settings_version"
+                    >Version</span
+                  >
+                  <span class="version-value" id="appVersion">N/A</span>
+                </div>
+
+                <div class="update-status" id="updateStatusBar">
+                  <span
+                    class="update-status-text"
+                    id="updateStatusText"
+                    data-i18n="update_checking"
+                    >Checking for updates...</span
+                  >
+                </div>
+              </div>
+
+              <div class="update-bar hidden" id="updateProgressBar">
+                <div class="update-fill" id="updateProgressFill"></div>
+              </div>
+
+              <div class="update-actions">
+                <button class="action-btn" id="updateCheckBtn">
+                  <i data-lucide="refresh-cw" width="16" height="16"></i>
+                  <span data-i18n="update_check_btn">Check for Updates</span>
+                </button>
+                <button class="action-btn hidden" id="updateInstallBtn">
+                  <i data-lucide="download" width="16" height="16"></i>
+                  <span data-i18n="update_install_btn">Restart & Install</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="context-menu" id="contextMenu" hidden>
+      <div class="context-nav-actions" id="contextNavActions">
+        <div class="context-item" data-action="rename">
+          <i data-lucide="pencil" width="16" height="16"></i>
+          <span data-i18n="ctx_rename">Rename</span>
+        </div>
+        <div class="context-divider"></div>
+        <div class="context-item" data-action="hide-tab">
+          <i data-lucide="eye-off" width="16" height="16"></i>
+          <span data-i18n="ctx_hide">Hide Tab</span>
+        </div>
+      </div>
+      <div class="context-panel-actions" id="contextPanelActions" hidden>
+        <div class="context-item" data-action="hide-panel">
+          <i data-lucide="eye-off" width="16" height="16"></i>
+          <span data-i18n="ctx_hide_panel">Hide this</span>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./assets/js/meow.js"></script>
+  </body>
+</html>

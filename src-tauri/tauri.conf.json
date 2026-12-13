@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "bananadashboard",
+  "version": "0.3.0",
+  "identifier": "dev.bananadashboard.BananaDashboard",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1430",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "BananaDashboard",
+        "width": 1000,
+        "height": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "license": "LicenseRef-BananaDashboard",
+    "licenseFile": "../LICENSE",
+    "homepage": "https://dashboard.bananabrother77.dev/",
+    "shortDescription": "A cross-platform desktop utility app",
+    "linux": {
+      "pacman": {
+        "pkgname": "bananadashboard-bin",
+        "maintainer": "BananaBrother77 <bananabrother77@coritan.gg>",
+        "depends": [
+          "gtk3",
+          "webkit2gtk-4.1",
+          "libsoup3",
+          "xdg-utils"
+        ],
+        "source": [
+          "https://github.com/BananaBrother77/BananaDashboard/releases/download/v${_pkgver}/bananadashboard_${_pkgver}_x86_64.tar.gz"
+        ]
+      }
+    },
+    "icon": [
+      "../src/assets/icons/16x16.png",
+      "../src/assets/icons/24x24.png",
+      "../src/assets/icons/32x32.png",
+      "../src/assets/icons/48x48.png",
+      "../src/assets/icons/64x64.png",
+      "../src/assets/icons/96x96.png",
+      "../src/assets/icons/128x128.png",
+      "../src/assets/icons/256x256.png",
+      "../src/assets/icons/512x512.png",
+      "../src/assets/icon.ico"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdGQjM5NEJGRDdGM0QzNkMKUldSczAvUFh2NVN6ZjZsd1M0WVZyeXpXZytXL0NiOGpvTDBjRndxUTc1ZkJGY3NWbTIyUWVZeEkK",
+      "endpoints": [
+        "https://github.com/BananaBrother77/BananaDashboard/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true
+    }
+  }
+}

@@ -1,0 +1,206 @@
+# AI-generated workflow used only to build the app via GitHub Actions
+
+name: Release
+run-name: ${{ github.ref_name }}
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  IS_TEST_RELEASE: ${{ contains(github.ref_name, '-test.') }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      release_id: ${{ steps.release.outputs.release_id }}
+    steps:
+      - name: Find or create release
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          releases="repos/$GITHUB_REPOSITORY/releases"
+          release_id=$(gh api --paginate "$releases?per_page=100" |
+            jq --slurp --raw-output --arg tag "$GITHUB_REF_NAME" \
+              'first(.[][] | select(.tag_name == $tag) | .id) // empty')
+
+          if [ -z "$release_id" ]; then
+            release_id=$(gh api --method POST "$releases" \
+              --raw-field tag_name="$GITHUB_REF_NAME" \
+              --raw-field name="BananaDashboard $GITHUB_REF_NAME" \
+              --field draft=true \
+              --field prerelease="$IS_TEST_RELEASE" \
+              --field generate_release_notes=true \
+              --jq .id)
+          fi
+
+          if [[ ! "$release_id" =~ ^[0-9]+$ ]]; then
+            echo "::error::GitHub did not return a release ID for $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+          printf 'release_id=%s\n' "$release_id" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: prepare
+    runs-on: ${{ matrix.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: linux
+            runs-on: ubuntu-22.04
+            bundles: appimage,deb,pacman
+          - name: windows
+            runs-on: windows-latest
+            bundles: nsis
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install Linux dependencies
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          releaseId: ${{ needs.prepare.outputs.release_id }}
+          tagName: ${{ github.ref_name }}
+          args: --bundles ${{ matrix.bundles }}
+          releaseBody: See the full release notes at https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}
+
+      - name: Verify pacman package files
+        if: matrix.name == 'linux'
+        working-directory: src-tauri/target/release/bundle/pacman
+        run: |
+          for file in ./*.tar.gz PKGBUILD .SRCINFO; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Missing or empty pacman package file: $file"
+              exit 1
+            fi
+          done
+
+      - name: Store pacman package files
+        if: matrix.name == 'linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pacman
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+          path: |
+            src-tauri/target/release/bundle/pacman/*.tar.gz
+            src-tauri/target/release/bundle/pacman/PKGBUILD
+            src-tauri/target/release/bundle/pacman/.SRCINFO
+
+  publish:
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pacman
+          path: pacman
+
+      - name: Upload pacman files to GitHub
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
+          upload_url=$(gh api "$release" --jq .upload_url)
+          upload_url=${upload_url%%\{*}
+          assets=$(gh api --paginate "$release/assets?per_page=100" | jq --slurp 'add')
+
+          for file in pacman/*.tar.gz pacman/PKGBUILD pacman/.SRCINFO; do
+            name=${file##*/}
+            # GitHub strips leading periods from asset names.
+            existing_ids=$(jq --raw-output --arg name "$name" \
+              '.[] | select(.name == $name or .name == ($name | ltrimstr("."))) | .id' \
+              <<< "$assets")
+
+            for asset_id in $existing_ids; do
+              gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id"
+            done
+
+            curl --fail --silent --show-error --output /dev/null \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header "Content-Type: application/octet-stream" \
+              --url-query "name=$name" \
+              --data-binary "@$file" \
+              "$upload_url"
+          done
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          make_latest=true
+          if [ "$IS_TEST_RELEASE" = true ]; then
+            make_latest=false
+          fi
+
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" \
+            --field draft=false \
+            --field prerelease="$IS_TEST_RELEASE" \
+            --raw-field make_latest="$make_latest" \
+            --jq .html_url
+
+      - name: Publish to AUR
+        if: env.IS_TEST_RELEASE != 'true'
+        env:
+          AUR_SSH_KEY: ${{ secrets.AUR_SSH_KEY }}
+        run: |
+          mkdir -p -m 700 ~/.ssh
+          printf '%s\n' "$AUR_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan aur.archlinux.org >> ~/.ssh/known_hosts 2> /dev/null
+
+          git clone ssh://aur@aur.archlinux.org/bananadashboard-bin.git aur-repo
+          cp pacman/PKGBUILD pacman/.SRCINFO aur-repo/
+
+          cd aur-repo
+          git config user.name "BananaBrother77"
+          git config user.email "bananabrother77@coritan.gg"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "AUR package is already up to date."
+          else
+            git commit -m "update to $GITHUB_REF_NAME"
+            git push origin master
+          fi

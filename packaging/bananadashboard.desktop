@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=BananaDashboard
+Comment=Live system monitoring, tools, and services in one place
+Exec=bananadashboard
+Icon=bananadashboard
+Terminal=false
+Type=Application
+Categories=Utility;System;
+StartupWMClass=bananadashboard

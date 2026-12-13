@@ -1,0 +1,6 @@
+node_modules/
+/dist/
+packaging/pkg/
+packaging/src/
+packaging/bananadashboard
+packaging/*.pkg.tar.zst
