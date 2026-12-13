@@ -25,21 +25,24 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "category": "Utility",
     "createUpdaterArtifacts": true,
     "license": "LicenseRef-BananaDashboard",
     "licenseFile": "../LICENSE",
     "homepage": "https://dashboard.bananabrother77.dev/",
     "shortDescription": "A cross-platform desktop utility app",
     "linux": {
+      "deb": {
+        "desktopTemplate": "packaging/bananadashboard.desktop.hbs"
+      },
+      "rpm": {
+        "desktopTemplate": "packaging/bananadashboard.desktop.hbs"
+      },
       "pacman": {
         "pkgname": "bananadashboard-bin",
         "maintainer": "BananaBrother77 <bananabrother77@coritan.gg>",
-        "depends": [
-          "gtk3",
-          "webkit2gtk-4.1",
-          "libsoup3",
-          "xdg-utils"
-        ],
+        "desktopTemplate": "packaging/bananadashboard.desktop.hbs",
+        "depends": ["gtk3", "webkit2gtk-4.1", "libsoup3", "xdg-utils"],
         "source": [
           "https://github.com/BananaBrother77/BananaDashboard/releases/download/v${_pkgver}/bananadashboard_${_pkgver}_x86_64.tar.gz"
         ]
