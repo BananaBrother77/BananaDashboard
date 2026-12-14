@@ -1,7 +1,7 @@
 // Gathers CPU, RAM, GPU, and disk usage
 
 use serde::Serialize;
-use std::{collections::HashSet, thread::sleep};
+use std::{collections::HashSet, thread::sleep, path::Path};
 use sysinfo::{Components, Disks, Gpus, MINIMUM_CPU_UPDATE_INTERVAL, System};
 
 #[derive(Serialize)]
@@ -99,6 +99,12 @@ fn get_disks() -> Vec<DiskInfo> {
     let mut disk_list: Vec<DiskInfo> = Vec::new();
 
     for disk in &disks {
+        // Ignore temporary filesytems
+
+        if disk.mount_point().starts_with(Path::new("/tmp")) {
+            continue;
+        }
+
         let used_space: u64 = disk.total_space().saturating_sub(disk.available_space());
 
         let key: String = if cfg!(windows) {
