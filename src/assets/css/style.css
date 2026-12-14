@@ -400,13 +400,20 @@ body {
   width: 48px;
   height: 48px;
   color: var(--text-secondary);
-  opacity: 0.4;
 }
 
 .placeholder-title {
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--text);
+}
+
+.placeholder-feature {
+  margin-block-start: -8px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .placeholder-desc {
