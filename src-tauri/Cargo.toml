@@ -1,6 +1,6 @@
 [package]
 name = "bananadashboard"
-version = "0.3.0"
+version = "0.3.1"
 description = "A cross-platform desktop utility app"
 license-file = "../LICENSE"
 authors = ["you"]
