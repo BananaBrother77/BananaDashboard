@@ -3,7 +3,7 @@ name = "bananadashboard"
 version = "0.3.1"
 description = "A cross-platform desktop utility app"
 license-file = "../LICENSE"
-authors = ["you"]
+authors = ["BananaBrother77 <bananabrother77@coritan.gg>"]
 edition = "2024"
 rust-version = "1.90"
 
