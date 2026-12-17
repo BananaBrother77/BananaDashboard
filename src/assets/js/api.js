@@ -14,7 +14,7 @@ export const api = {
   getBundleType: () => invoke('get_bundle_type'),
   getResources: () => invoke('get_resources'),
   getNetworkStatus: () => invoke('get_network_status'),
-  getBatteryInfo: () => invoke('get_battery_info'),
+  //getBatteryInfo: () => invoke('get_battery_info'),
 
   // Boot up app maximized
 

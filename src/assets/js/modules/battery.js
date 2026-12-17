@@ -1,10 +1,14 @@
 // Shows battery status and keeps it updated
 
 import { api } from '../api.js';
+import { hideTab } from './visibility.js';
 import { getTranslation } from '../translations.js';
 import { getRefreshMs } from './refresh.js';
 
 const batteryEls = {
+  available: document.getElementById('batteryAvailable'),
+  unavailable: document.getElementById('batteryUnavailable'),
+  hideTabBtn: document.getElementById('hideBatteryTabBtn'),
   level: document.getElementById('batteryLevel'),
   status: document.getElementById('batteryStatus'),
   time: document.getElementById('batteryTime'),
@@ -13,23 +17,39 @@ const batteryEls = {
   fill: document.getElementById('batteryFill'),
 };
 
+batteryEls.hideTabBtn.addEventListener('click', () => {
+  hideTab('battery');
+});
+
 export const battery = {
   active: false,
 
   async displayBatteryInfo() {
-    const data = await api.getBatteryInfo();
-    if (!data) return;
+    try {
+      const data = await api.getBatteryInfo();
+      if (!data) return;
 
-    batteryEls.level.textContent = data.capacity + '%';
-    batteryEls.fill.style.width = data.capacity + '%';
-    batteryEls.status.textContent = getTranslation(
-      `battery_status_${data.status}`,
-    );
-    batteryEls.time.textContent = formatBatteryTime(data.timeRemaining);
+      batteryEls.available.classList.remove('hidden');
+      batteryEls.unavailable.classList.add('hidden');
 
-    batteryEls.timeLabel.textContent = getTranslation(
-      data.status === 'Charging' ? 'battery_time_to_full' : 'battery_time',
-    );
+      batteryEls.level.textContent = data.capacity + '%';
+      batteryEls.fill.style.width = data.capacity + '%';
+      batteryEls.status.textContent = getTranslation(
+        `battery_status_${data.status}`,
+      );
+      batteryEls.time.textContent = formatBatteryTime(data.timeRemaining);
+
+      batteryEls.timeLabel.textContent = getTranslation(
+        data.status === 'Charging' ? 'battery_time_to_full' : 'battery_time',
+      );
+    } catch (err) {
+      console.error('Failed to load battery info', err);
+
+      batteryEls.available.classList.add('hidden');
+      batteryEls.unavailable.classList.remove('hidden');
+
+      this.stopPolling();
+    }
   },
 
   // Start the interval using number set in settings and fetched from refresh.js function

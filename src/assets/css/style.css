@@ -148,6 +148,30 @@ button {
   cursor: pointer;
 }
 
+.action-btn-small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius, 8px);
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.action-btn-small:hover {
+  border-color: var(--accent);
+  background: var(--hover-bg);
+  color: var(--accent);
+}
+
 ::-webkit-scrollbar {
   width: 5px;
 }
@@ -380,6 +404,12 @@ body {
 }
 
 .tab-content.active {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#batteryAvailable {
   display: flex;
   flex-direction: column;
   gap: 20px;
