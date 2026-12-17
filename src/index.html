@@ -16,6 +16,42 @@
     <link rel="stylesheet" href="assets/css/settings.css" />
   </head>
   <body>
+    <header class="title-bar">
+      <div class="title-bar-label">
+        <span class="title-bar-logo" aria-hidden="true"></span>
+        <span class="title-bar-title">BananaDashboard</span>
+      </div>
+      <button
+        class="title-bar-button"
+        id="minizeWindowBtn"
+        type="button"
+        data-action="minimizeWindow"
+      >
+        <i data-lucide="minus" aria-hidden="true"></i>
+        <span class="sr-only" data-i18n="window_minimize">Minimize window</span>
+      </button>
+      <button
+        class="title-bar-button"
+        id="maximizeWindowBtn"
+        type="button"
+        data-action="toggleMaximizeWindow"
+      >
+        <i data-lucide="square" aria-hidden="true"></i>
+        <span class="sr-only" data-i18n="window_toggle_maximize"
+          >Maximize or restore window</span
+        >
+      </button>
+      <button
+        class="title-bar-button title-bar-button-close"
+        id="closeWindowBtn"
+        type="button"
+        data-action="closeWindow"
+      >
+        <i data-lucide="x" aria-hidden="true"></i>
+        <span class="sr-only" data-i18n="window_close">Close window</span>
+      </button>
+    </header>
+
     <aside class="sidebar">
       <div class="sidebar-scroll">
         <div class="sidebar-brand">

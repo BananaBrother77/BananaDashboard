@@ -3,6 +3,9 @@
 const translations = {
   en: {
     hide_sidebar: 'Hide Sidebar',
+    window_minimize: 'Minimize window',
+    window_toggle_maximize: 'Maximize or restore window',
+    window_close: 'Close window',
     tab_overview: 'System Overview',
     tab_resources: 'Resources',
     tab_network: 'Network',
@@ -144,6 +147,9 @@ const translations = {
   },
   de: {
     hide_sidebar: 'Sidebar ausblenden',
+    window_minimize: 'Fenster minimieren',
+    window_toggle_maximize: 'Fenster maximieren oder wiederherstellen',
+    window_close: 'Fenster schließen',
     tab_overview: 'Systemübersicht',
     tab_resources: 'Ressourcen',
     tab_network: 'Netzwerk',

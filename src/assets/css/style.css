@@ -195,7 +195,9 @@ body {
   font-family: 'Poppins', sans-serif;
   background: var(--bg);
   color: var(--text);
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 ::selection {
@@ -207,11 +209,76 @@ body {
   outline: 2px solid var(--accent);
 }
 
+/* Title bar */
+.title-bar {
+  --title-bar-button-width: 36px;
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 32px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+
+.title-bar-label {
+  position: absolute;
+  inset-inline: calc(3 * var(--title-bar-button-width) + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.title-bar-logo {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+.title-bar-title {
+  overflow: hidden;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title-bar-button {
+  display: grid;
+  place-items: center;
+  width: var(--title-bar-button-width);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.title-bar-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.title-bar-button:hover {
+  background: var(--hover-bg);
+}
+
+.title-bar-button:focus-visible {
+  outline-offset: -2px;
+}
+
+.title-bar-button-close:hover {
+  background: var(--offline-red);
+  color: var(--btn-text);
+}
+
 /* Sidebar */
 .sidebar {
   width: 240px;
   min-width: 240px;
-  height: 100vh;
   background: var(--bg-elevated);
   border-right: 1px solid var(--border);
   display: flex;
@@ -333,6 +400,10 @@ body {
 .nav-icon {
   width: 20px;
   height: 20px;
+}
+
+.nav-icon,
+.title-bar-logo {
   flex-shrink: 0;
   background-color: currentColor;
   mask-image: url('../banana-icon.svg');
@@ -369,7 +440,6 @@ body {
 
 /* Main content */
 .main-content {
-  flex: 1;
   display: flex;
   flex-direction: column;
   padding: 28px 32px;
