@@ -40,7 +40,7 @@
       },
       "pacman": {
         "pkgname": "bananadashboard-bin",
-        "maintainer": "BananaBrother77 <bananabrother77@coritan.gg>",
+        "maintainer": "BananaBrother77 <contact@bananabrother77.dev>",
         "desktopTemplate": "packaging/bananadashboard.desktop.hbs",
         "depends": [
           "gtk3",
