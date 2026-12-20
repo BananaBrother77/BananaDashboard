@@ -9,6 +9,7 @@ import { battery } from './modules/battery.js';
 
 export const navEls = {
   pageTitle: document.querySelector('.page-title'),
+  titleBarTitle: document.querySelector('.title-bar-title'),
   tabButtons: document.querySelectorAll('.nav-item[data-tab]'),
   tabLabels: document.querySelectorAll('.nav-label'),
   tabContents: document.querySelectorAll('.tab-content'),
@@ -45,9 +46,11 @@ export function switchTab(tabName) {
 
   const label = tabButton.querySelector('.nav-label');
   const text = label ? label.textContent.trim() : tabButton.textContent.trim();
+  const windowTitle = `${text} | BananaDashboard`;
 
   navEls.pageTitle.textContent = text;
-  api.setTitle(`${text} | BananaDashboard`);
+  navEls.titleBarTitle.textContent = windowTitle;
+  api.setTitle(windowTitle);
 
   activateTab(tabName);
   history.replaceState(null, '', `?tab=${tabName}`);

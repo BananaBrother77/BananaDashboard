@@ -195,7 +195,7 @@ jobs:
 
           cd aur-repo
           git config user.name "BananaBrother77"
-          git config user.email "bananabrother77@coritan.gg"
+          git config user.email "contact@bananabrother77.dev"
           git add -A
 
           if git diff --cached --quiet; then

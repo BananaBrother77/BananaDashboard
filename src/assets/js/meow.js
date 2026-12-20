@@ -1,6 +1,7 @@
 // Starts the frontend and initializes all modules
 
 import './translations.js';
+import './modules/title-bar.js';
 import './modules/theme.js';
 import './modules/context-menu.js';
 import './modules/updater.js';

@@ -8,6 +8,9 @@ const { invoke } = window.__TAURI__.core;
 const appWindow = window.__TAURI__.window.getCurrentWindow();
 
 export const api = {
+  minimizeWindow: () => appWindow.minimize(),
+  toggleMaximizeWindow: () => appWindow.toggleMaximize(),
+  closeWindow: () => appWindow.close(),
   setTitle: (title) => appWindow.setTitle(title).catch(console.error),
   getSystemInfo: () => invoke('get_system_info'),
   getDetailedSysInfo: () => invoke('get_detailed_sysinfo'),

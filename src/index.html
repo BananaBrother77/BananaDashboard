@@ -16,6 +16,42 @@
     <link rel="stylesheet" href="assets/css/settings.css" />
   </head>
   <body>
+    <header class="title-bar">
+      <div class="title-bar-label">
+        <span class="title-bar-logo" aria-hidden="true"></span>
+        <span class="title-bar-title">BananaDashboard</span>
+      </div>
+      <button
+        class="title-bar-button"
+        id="minizeWindowBtn"
+        type="button"
+        data-action="minimizeWindow"
+      >
+        <i data-lucide="minus" aria-hidden="true"></i>
+        <span class="sr-only" data-i18n="window_minimize">Minimize window</span>
+      </button>
+      <button
+        class="title-bar-button"
+        id="maximizeWindowBtn"
+        type="button"
+        data-action="toggleMaximizeWindow"
+      >
+        <i data-lucide="square" aria-hidden="true"></i>
+        <span class="sr-only" data-i18n="window_toggle_maximize"
+          >Maximize or restore window</span
+        >
+      </button>
+      <button
+        class="title-bar-button title-bar-button-close"
+        id="closeWindowBtn"
+        type="button"
+        data-action="closeWindow"
+      >
+        <i data-lucide="x" aria-hidden="true"></i>
+        <span class="sr-only" data-i18n="window_close">Close window</span>
+      </button>
+    </header>
+
     <aside class="sidebar">
       <div class="sidebar-scroll">
         <div class="sidebar-brand">
@@ -518,53 +554,73 @@
 
       <!-- TAB: BATTERY -->
       <div class="tab-content" id="tabBattery" data-tab="battery">
-        <div class="resource-stats">
-          <div
-            class="resource-stat"
-            data-hideable
-            data-hide-id="batteryStatStatus"
-            data-hide-name="battery_status"
-          >
-            <i data-lucide="battery-charging" width="20" height="20"></i>
-            <span class="resource-label" data-i18n="battery_status"
-              >Status</span
+        <div id="batteryAvailable">
+          <div class="resource-stats">
+            <div
+              class="resource-stat"
+              data-hideable
+              data-hide-id="batteryStatStatus"
+              data-hide-name="battery_status"
             >
-            <span class="resource-value" id="batteryStatus">N/A</span>
-          </div>
-          <div
-            class="resource-stat"
-            data-hideable
-            data-hide-id="batteryStatTime"
-            data-hide-name="battery_time"
-          >
-            <i data-lucide="clock" width="20" height="20"></i>
-            <span
-              class="resource-label"
-              id="batteryTimeLabel"
-              data-i18n="battery_time"
-              >Time Remaining</span
+              <i data-lucide="battery-charging" width="20" height="20"></i>
+              <span class="resource-label" data-i18n="battery_status"
+                >Status</span
+              >
+              <span class="resource-value" id="batteryStatus">N/A</span>
+            </div>
+            <div
+              class="resource-stat"
+              data-hideable
+              data-hide-id="batteryStatTime"
+              data-hide-name="battery_time"
             >
-            <span class="resource-value" id="batteryTime">N/A</span>
+              <i data-lucide="clock" width="20" height="20"></i>
+              <span
+                class="resource-label"
+                id="batteryTimeLabel"
+                data-i18n="battery_time"
+                >Time Remaining</span
+              >
+              <span class="resource-value" id="batteryTime">N/A</span>
+            </div>
           </div>
+
+          <section
+            class="panel battery-panel"
+            data-hideable
+            data-hide-id="batteryPanel"
+            data-hide-name="tab_battery"
+          >
+            <i
+              data-lucide="battery-full"
+              width="52"
+              height="52"
+              id="batteryIcon"
+            ></i>
+            <span class="battery-percent" id="batteryLevel">N/A</span>
+            <div class="battery-bar" id="batteryBar">
+              <div class="battery-fill" id="batteryFill"></div>
+            </div>
+          </section>
         </div>
 
-        <section
-          class="panel battery-panel"
-          data-hideable
-          data-hide-id="batteryPanel"
-          data-hide-name="tab_battery"
-        >
-          <i
-            data-lucide="battery-full"
-            width="52"
-            height="52"
-            id="batteryIcon"
-          ></i>
-          <span class="battery-percent" id="batteryLevel">N/A</span>
-          <div class="battery-bar" id="batteryBar">
-            <div class="battery-fill" id="batteryFill"></div>
-          </div>
-        </section>
+        <div id="batteryUnavailable" class="hidden">
+          <section class="panel placeholder-section">
+            <i data-lucide="battery" width="48" height="48"></i>
+            <h2 class="placeholder-title">No battery found</h2>
+            <p class="placeholder-desc">
+              No battery was detected on this system.
+            </p>
+            <button
+              class="action-btn-small"
+              id="hideBatteryTabBtn"
+              type="button"
+            >
+              <i data-lucide="eye-off" width="16" height="16"></i>
+              <span>Hide this tab</span>
+            </button>
+          </section>
+        </div>
       </div>
 
       <!-- TAB: PROCESS MANAGER (placeholder) -->
@@ -919,7 +975,7 @@
               </h2>
               <div class="reset-btns">
                 <button
-                  class="reset-btn"
+                  class="action-btn-small"
                   id="resetNamesBtn"
                   data-reset="renamed-tabs"
                 >
@@ -927,7 +983,7 @@
                   <span data-i18n="settings_reset_names">Reset Tab Names</span>
                 </button>
                 <button
-                  class="reset-btn"
+                  class="action-btn-small"
                   id="resetHiddenTabsBtn"
                   data-reset="hidden-tabs"
                 >
@@ -937,7 +993,7 @@
                   >
                 </button>
                 <button
-                  class="reset-btn"
+                  class="action-btn-small"
                   id="resetHiddenPanelsBtn"
                   data-reset="hidden-panels"
                 >
@@ -947,7 +1003,7 @@
                   >
                 </button>
                 <button
-                  class="reset-btn reset-btn-danger"
+                  class="action-btn-small reset-btn-danger"
                   id="resetAllBtn"
                   data-reset="all"
                 >
